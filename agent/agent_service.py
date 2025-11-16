@@ -93,6 +93,10 @@ class AgentService:
             )
             return None
 
+    async def close(self):
+        await self.client.aclose()
+        connection_pool.closeall()
+
 
 # Initialize service with proper error handling
 try:

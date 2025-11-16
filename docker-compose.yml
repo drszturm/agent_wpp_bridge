@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: sales-agent-app
+    container_name: agent-app
     ports:
       - "8000:8000"
     environment:
@@ -63,7 +63,7 @@ services:
       - '--config.file=/etc/prometheus/prometheus.yml'
       - '--storage.tsdb.path=/prometheus'
     networks:
-      - sales-network
+      - agent-network
     restart: unless-stopped
     depends_on:
       - app

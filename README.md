@@ -1,6 +1,5 @@
-# Sales Agent
+# Whats App Multi Agent[WIP]
 
-A FastAPI bridge that connects Evolution API with MCP (Model Context Protocol) servers and DeepSeek AI integration.
 
 ## Features
 
@@ -8,12 +7,14 @@ A FastAPI bridge that connects Evolution API with MCP (Model Context Protocol) s
 - Process messages through MCP server and AI agents
 - Send responses back via Evolution API
 - Conversation session management
-- SQLite database integration
 - Redis caching for performance
 - Docker containerization with multi-stage builds
 - Asynchronous message processing
 - LangChain & LangGraph AI orchestration
 - DeepSeek AI integration
+- Gemini AI Integration
+- KIMI AI integration[WIP]
+- Agent session store postgres
 
 ## Prerequisites
 
@@ -25,10 +26,7 @@ A FastAPI bridge that connects Evolution API with MCP (Model Context Protocol) s
 
 ### Local Development Setup
 
-1. Clone the repository:
-```bash
-git clone https://github.com/drszturm/sales-agent.git
-cd sales-agent
+
 ```
 
 2. Create a virtual environment:
