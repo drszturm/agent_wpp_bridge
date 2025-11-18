@@ -164,13 +164,9 @@ async def process_webhook_message(payload: WebhookPayload) -> None:
         )
         logger.info(f"MCP Request: {mcp_request}")
         # Get response from MCP server
-        mcp_response = None
-        attempts = 3
-        for attempt in range(attempts):
-            logger.debug("try number ${attempt} to call mcp server")
-            mcp_response = await mcp_client.send_message(mcp_request)
-            if mcp_response is None:
-                break
+
+        mcp_response = await mcp_client.send_message(mcp_request)
+
         if mcp_response is not None:
             # Send response back via Evolution API
             send_request = SendMessageRequest(
@@ -178,25 +174,17 @@ async def process_webhook_message(payload: WebhookPayload) -> None:
             )
 
             await evolution_client.send_message(send_request)
-            # logger.info(f"Response sent to {phone_number}")
 
     except Exception as e:
-        logger.error(f"Error processing webhook message: {str(e)}")
-        if message_data is not None:
-            phone_number = (
-                message_data.get("from") if message_data is not None else None
-            )
-        else:
-            phone_number = ""
-        logger.info(f"phone_number: {phone_number}")
-        if phone_number:
-            send_request = SendMessageRequest(
-                number=str(settings.ADMIN_PHONE),
-                text=f"erro ao acessar o  agente for {phone_number} => {str(e)}",
-            )
-            response = await evolution_client.send_message(send_request)
-            logger.error(f"message{response} sent to {phone_number}")
-        return HTTPException(status_code=500, detail=str(e))
+        logger.error(
+            f"Error processing webhook message: {str(e)} com payload {payload}"
+        )
+
+        send_request = SendMessageRequest(
+            number=str(settings.ADMIN_PHONE),
+            text=f"erro ao acessar o  agente com payload {payload} => {str(e)}",
+        )
+        await evolution_client.send_message(send_request)
 
 
 @app.post("/chat-with-mcp")
@@ -204,7 +192,7 @@ async def chat_with_mcp(request: MCPRequest) -> dict[str, str]:
     """Direct chat endpoint with MCP server"""
     try:
         msg_response = await mcp_client.send_message(request)
-        return {"status": "success", "data": msg_response.response}
+        return {"status": "success", "data": str(msg_response)}
     except Exception as e:
         logger.error(f"Error communicating with MCP: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))

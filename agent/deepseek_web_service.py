@@ -13,7 +13,8 @@ logger = logging.getLogger(__name__)
 
 
 class DeepSeekWebService:
-    def __init__(self):
+    def __init__(self, prompt: str):
+        self.prompt = prompt
         self.api_key = settings.DEEPSEEK_API_KEY
         self.base_url = settings.DEEPSEEK_BASE_URL
         self.model = settings.DEEPSEEK_MODEL
@@ -37,9 +38,7 @@ class DeepSeekWebService:
         request_data = DeepSeekChatRequest(
             model="deepseek-chat",
             messages=[
-                DeepSeekMessage(
-                    role="system", content="You are a  helpful travel assistant,"
-                ),
+                DeepSeekMessage(role="system", content=self.prompt),
             ]
             + messages,
             stream=False,

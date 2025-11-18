@@ -29,15 +29,23 @@ checkpointer = PostgresSaver(conn=connection_pool)
 
 logger = logging.getLogger(__name__)
 
+prompt = "You are a multilingual travel consierge(Portuguese/Spanish/English)"
+"Always look for the best rated places with lowest prices, priority to rates than prices"
+"Search the web, and make sure the places are in the open hours"
+"Never offer public transportation unless requested, always routes by car for more than 1km or walking if less"
+"Look for safe advices about the city"
+
 
 class AgentService:
     def __init__(self):
         checkpointer.setup()
         self.client = httpx.AsyncClient()
-        self.gemini = GoogleLCService(checkpointer)
-        self.deepseek = DeepSeekLCService(checkpointer)
-        self.claude = ClaudeLCService(checkpointer)
-        self.fireworks = FireworksService()  # Placeholder for ChatGPT service if needed
+        self.gemini = GoogleLCService(checkpointer, prompt)
+        self.deepseek = DeepSeekLCService(checkpointer, prompt)
+        self.claude = ClaudeLCService(checkpointer, prompt)
+        self.fireworks = FireworksService(
+            prompt
+        )  # Placeholder for ChatGPT service if needed
 
     async def chat_completion(
         self,
@@ -60,7 +68,7 @@ class AgentService:
                 logger.info(response)
                 return response
 
-            response = await self.claude.chat_completion(
+            response = await self.fireworks.chat_completion(
                 messages,
                 session_id,
                 client_phone,
@@ -68,7 +76,7 @@ class AgentService:
                 prompt,
             )
             if response is not None:
-                logger.info("CLAUDE response")
+                logger.info("KIMI response")
                 logger.info(response)
                 return response
 
@@ -83,6 +91,19 @@ class AgentService:
                 logger.info("GEMINI response")
                 logger.info(response)
                 return response
+
+            response = await self.claude.chat_completion(
+                messages,
+                session_id,
+                client_phone,
+                stream,
+                prompt,
+            )
+            if response is not None:
+                logger.info("CLAUDE response")
+                logger.info(response)
+                return response
+
             else:
                 return None
 

@@ -25,7 +25,7 @@ services:
     depends_on:
       - redis
     networks:
-      - sales-network
+      - agent-network
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
@@ -36,13 +36,13 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: sales-agent-redis
+    container_name: agent-redis
     ports:
       - "6379:6379"
     volumes:
       - redis_data:/data
     networks:
-      - sales-network
+      - agent-network
     restart: unless-stopped
     command: redis-server --appendonly yes --appendfsync everysec
     healthcheck:
@@ -53,7 +53,7 @@ services:
 
   prometheus:
     image: prom/prometheus:latest
-    container_name: sales-agent-prometheus
+    container_name: agent-prometheus
     ports:
       - "9090:9090"
     volumes:
@@ -75,7 +75,7 @@ services:
 
   grafana:
     image: grafana/grafana:latest
-    container_name: sales-agent-grafana
+    container_name: agent-grafana
     ports:
       - "3000:3000"
     environment:
@@ -88,7 +88,7 @@ services:
       - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
       - ./grafana_dashboard.json:/etc/grafana/provisioning/dashboards/sales_agent_metrics.json
     networks:
-      - sales-network
+      - agent-network
     restart: unless-stopped
     depends_on:
       - prometheus
@@ -107,5 +107,5 @@ volumes:
     driver: local
 
 networks:
-  sales-network:
+  agent-network:
     driver: bridge
