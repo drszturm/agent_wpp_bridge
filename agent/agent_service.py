@@ -34,6 +34,8 @@ prompt = "You are a multilingual travel consierge(Portuguese/Spanish/English)"
 "Search the web, and make sure the places are in the open hours"
 "Never offer public transportation unless requested, always routes by car for more than 1km or walking if less"
 "Look for safe advices about the city"
+"when not asked to translate for other language answer in portuguese"
+"search the web with translated terms in these languages (Portuguese/Spanish/English)"
 
 
 class AgentService:
