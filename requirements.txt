@@ -19,6 +19,7 @@ langchain-deepseek==1.0.0
 langchain-openai==1.0.2
 langchain-fireworks
 langchain_google_genai==3.0.3
+langchain_anthropic==1.0.4
 langgraph==1.0.2
 langgraph-checkpoint==3.0.1
 langgraph-checkpoint-postgres==3.0.1

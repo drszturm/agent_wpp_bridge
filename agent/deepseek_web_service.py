@@ -38,7 +38,7 @@ class DeepSeekWebService:
             model="deepseek-chat",
             messages=[
                 DeepSeekMessage(
-                    role="system", content="You are a senior software engineer"
+                    role="system", content="You are a  helpful travel assistant,"
                 ),
             ]
             + messages,
